@@ -6,7 +6,7 @@ const { loginSchema } = require('../validations/authValidation');
 
 /**
  * @swagger
- * /api/v1/auth/login:
+ * /auth/login:
  *   post:
  *     summary: User login
  *     tags: [Authentication]
@@ -36,7 +36,7 @@ router.post('/login', validate(loginSchema), authController.login);
 
 /**
  * @swagger
- * /api/v1/auth/logout:
+ * /auth/logout:
  *   post:
  *     summary: User logout
  *     tags: [Authentication]
@@ -48,4 +48,3 @@ router.post('/login', validate(loginSchema), authController.login);
 router.post('/logout', authController.logout);
 
 module.exports = router;
-

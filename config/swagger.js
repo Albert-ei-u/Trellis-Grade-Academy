@@ -1,3 +1,4 @@
+const path = require('path');
 const swaggerJsdoc = require('swagger-jsdoc');
 const config = require('config');
 
@@ -33,7 +34,7 @@ const options = {
       }
     ]
   },
-  apis: ['./routes/*.js', './controllers/*.js']
+  apis: [path.join(__dirname, '..', 'routes', '*.js')]
 };
 
 const swaggerSpec = swaggerJsdoc(options);

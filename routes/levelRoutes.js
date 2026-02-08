@@ -7,29 +7,76 @@ const { createLevelSchema, updateLevelSchema } = require('../validations/levelVa
 
 /**
  * @swagger
- * /api/v1/levels:
+ * /levels:
  *   get:
  *     summary: Get all levels
  *     tags: [Levels]
+ *     responses:
+ *       200:
+ *         description: List of levels
  *   post:
  *     summary: Create a new level
  *     tags: [Levels]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *     responses:
+ *       201:
+ *         description: Level created
+ *       400:
+ *         description: Validation error
  */
 router.get('/', auth, levelController.getAllLevels);
 router.post('/', auth, validate(createLevelSchema), levelController.createLevel);
 
 /**
  * @swagger
- * /api/v1/levels/{id}:
+ * /levels/{id}:
  *   get:
  *     summary: Get level by ID
  *     tags: [Levels]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Level details
+ *       404:
+ *         description: Level not found
  *   put:
  *     summary: Update level
  *     tags: [Levels]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Level updated
+ *       404:
+ *         description: Level not found
  *   delete:
  *     summary: Delete level
  *     tags: [Levels]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Level deleted
+ *       404:
+ *         description: Level not found
  */
 router.get('/:id', auth, levelController.getLevelById);
 router.put('/:id', auth, validate(updateLevelSchema), levelController.updateLevel);

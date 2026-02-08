@@ -7,7 +7,7 @@ const { createSchoolSchema, updateSchoolSchema } = require('../validations/schoo
 
 /**
  * @swagger
- * /api/v1/schools:
+ * /schools:
  *   get:
  *     summary: Get all schools
  *     tags: [Schools]
@@ -39,13 +39,18 @@ const { createSchoolSchema, updateSchoolSchema } = require('../validations/schoo
  *                 type: string
  *               establishedYear:
  *                 type: integer
+ *     responses:
+ *       201:
+ *         description: School created
+ *       400:
+ *         description: Validation error
  */
 router.get('/', auth, schoolController.getAllSchools);
 router.post('/', auth, validate(createSchoolSchema), schoolController.createSchool);
 
 /**
  * @swagger
- * /api/v1/schools/{id}:
+ * /schools/{id}:
  *   get:
  *     summary: Get school by ID
  *     tags: [Schools]
@@ -55,6 +60,11 @@ router.post('/', auth, validate(createSchoolSchema), schoolController.createScho
  *         required: true
  *         schema:
  *           type: string
+ *     responses:
+ *       200:
+ *         description: School details
+ *       404:
+ *         description: School not found
  *   put:
  *     summary: Update school
  *     tags: [Schools]
@@ -64,6 +74,23 @@ router.post('/', auth, validate(createSchoolSchema), schoolController.createScho
  *         required: true
  *         schema:
  *           type: string
+ *     requestBody:
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name: { type: string }
+ *               address: { type: string }
+ *               phone: { type: string }
+ *               email: { type: string }
+ *               principalName: { type: string }
+ *               establishedYear: { type: integer }
+ *     responses:
+ *       200:
+ *         description: School updated
+ *       404:
+ *         description: School not found
  *   delete:
  *     summary: Delete school
  *     tags: [Schools]
@@ -73,6 +100,11 @@ router.post('/', auth, validate(createSchoolSchema), schoolController.createScho
  *         required: true
  *         schema:
  *           type: string
+ *     responses:
+ *       200:
+ *         description: School deleted
+ *       404:
+ *         description: School not found
  */
 router.get('/:id', auth, schoolController.getSchoolById);
 router.put('/:id', auth, validate(updateSchoolSchema), schoolController.updateSchool);
